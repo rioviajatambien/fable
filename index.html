@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>号外｜Claude Fable 5 猛烈PR資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3ECDA;
+  --ink:#1C1712;
+  --shu:#C73E3A;
+  --kiiro:#EFBE3A;
+  --ai:#2B4C6F;
+  --usuzumi:#8A8072;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  line-height:1.9;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(199,62,58,.04), transparent 40%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(28,23,18,.015) 3px 4px);
+}
+.mincho{font-family:'Shippori Mincho B1',serif;}
+
+/* ===== 号外バナー ===== */
+.gogai{
+  background:var(--ink);
+  color:var(--paper);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:.5rem 1.2rem;
+  font-size:.8rem;
+  letter-spacing:.35em;
+  font-weight:700;
+}
+.gogai .maru{
+  background:var(--shu);
+  color:#fff;
+  border-radius:2px;
+  padding:.1rem .7rem;
+  letter-spacing:.5em;
+  text-indent:.5em;
+}
+
+/* ===== ヒーロー ===== */
+.hero{
+  max-width:1080px;
+  margin:0 auto;
+  padding:4rem 1.5rem 3rem;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:3rem;
+  align-items:stretch;
+  position:relative;
+}
+.tate{
+  writing-mode:vertical-rl;
+  font-family:'Shippori Mincho B1',serif;
+  font-weight:800;
+  font-size:clamp(3rem,8vw,6.2rem);
+  letter-spacing:.12em;
+  line-height:1.15;
+  border-right:6px double var(--ink);
+  padding-right:1.6rem;
+  animation:sumi .9s ease both;
+}
+.tate em{
+  font-style:normal;
+  color:var(--shu);
+}
+@keyframes sumi{
+  from{opacity:0;transform:translateY(14px);filter:blur(3px);}
+  to{opacity:1;transform:none;filter:none;}
+}
+.hero-right{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;}
+.hero-lede{font-size:1.05rem;font-weight:500;max-width:34em;}
+.hero-lede strong{background:linear-gradient(transparent 62%, var(--kiiro) 62%);font-weight:900;}
+.rakkan{
+  align-self:flex-end;
+  width:88px;height:88px;
+  border:3px solid var(--shu);
+  color:var(--shu);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;
+  font-family:'Shippori Mincho B1',serif;
+  font-weight:800;font-size:1.5rem;letter-spacing:.2em;
+  transform:rotate(-4deg);
+  box-shadow:2px 2px 0 rgba(199,62,58,.25);
+}
+.obi{
+  display:inline-block;
+  background:var(--shu);color:#fff;
+  font-weight:900;
+  padding:.35rem 1.4rem;
+  letter-spacing:.25em;
+  transform:rotate(-1.2deg);
+  margin-bottom:1.2rem;
+  font-size:.95rem;
+}
+
+/* ===== 免責（広告の但し書き風） ===== */
+.tadashigaki{
+  max-width:1080px;margin:0 auto;
+  padding:0 1.5rem 2.5rem;
+  font-size:.72rem;color:var(--usuzumi);
+  letter-spacing:.06em;
+}
+
+/* ===== セクション共通 ===== */
+section{max-width:1080px;margin:0 auto;padding:3.5rem 1.5rem;}
+.sec-head{
+  display:flex;align-items:baseline;gap:1rem;
+  border-bottom:3px solid var(--ink);
+  padding-bottom:.6rem;margin-bottom:2.2rem;
+}
+.sec-head h2{
+  font-family:'Shippori Mincho B1',serif;
+  font-weight:800;font-size:1.9rem;letter-spacing:.08em;
+}
+.sec-head .fu{
+  font-size:.8rem;color:var(--shu);font-weight:700;letter-spacing:.3em;
+}
+
+/* ===== 比較表 ===== */
+.hyou-wrap{overflow-x:auto;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.92rem;
+  min-width:720px;
+  background:#FBF7EC;
+}
+th,td{
+  border:1.5px solid var(--ink);
+  padding:.85rem 1rem;
+  vertical-align:top;
+}
+thead th{
+  background:var(--ink);color:var(--paper);
+  font-weight:900;letter-spacing:.12em;
+  text-align:center;
+}
+thead th.fable{background:var(--shu);}
+tbody th{
+  background:#EFE6CF;
+  font-weight:700;text-align:left;white-space:nowrap;
+  width:9.5em;
+}
+td.fable{
+  background:#FDF3F0;
+  font-weight:700;
+  position:relative;
+}
+td.fable::before{
+  content:"◎";
+  color:var(--shu);
+  font-weight:900;
+  margin-right:.4em;
+}
+td small{display:block;font-weight:400;color:var(--usuzumi);font-size:.78rem;line-height:1.6;margin-top:.2rem;}
+
+/* ===== 三大特長 ===== */
+.tokuchou{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.8rem;
+}
+.fuda{
+  background:#FBF7EC;
+  border:2px solid var(--ink);
+  padding:1.8rem 1.5rem 1.5rem;
+  position:relative;
+  box-shadow:5px 5px 0 rgba(28,23,18,.12);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.fuda:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(28,23,18,.16);}
+.fuda .kan{
+  position:absolute;top:-14px;left:14px;
+  background:var(--kiiro);color:var(--ink);
+  font-weight:900;padding:.15rem .9rem;
+  font-size:.8rem;letter-spacing:.25em;
+  border:2px solid var(--ink);
+  transform:rotate(-2deg);
+}
+.fuda h3{
+  font-family:'Shippori Mincho B1',serif;
+  font-weight:800;font-size:1.25rem;
+  margin-bottom:.7rem;letter-spacing:.06em;
+}
+.fuda p{font-size:.9rem;}
+
+/* ===== 実例比較 ===== */
+.jitsurei{margin-bottom:3rem;}
+.meirei{
+  background:var(--ink);color:var(--paper);
+  padding:.9rem 1.2rem;
+  font-size:.95rem;
+  border-radius:4px 4px 0 0;
+  display:flex;gap:.8rem;align-items:baseline;
+}
+.meirei .p-label{
+  background:var(--kiiro);color:var(--ink);
+  font-weight:900;font-size:.72rem;
+  padding:.05rem .6rem;letter-spacing:.2em;
+  white-space:nowrap;border-radius:2px;
+}
+.meirei code{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;}
+.deai{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1.5px solid var(--ink);border-top:none;
+}
+.pane{padding:1.3rem 1.4rem 1.5rem;font-size:.86rem;}
+.pane + .pane{border-left:1.5px dashed var(--ink);}
+.pane.kyu{background:#EDE7D6;color:#4A443A;}
+.pane.shin{background:#FDF3F0;}
+.pane h4{
+  font-size:.78rem;letter-spacing:.25em;font-weight:900;
+  margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;
+}
+.pane.kyu h4{color:var(--usuzumi);}
+.pane.shin h4{color:var(--shu);}
+.pane h4::before{content:"";width:.7em;height:.7em;background:currentColor;display:inline-block;border-radius:1px;}
+.pane .fukidashi{
+  background:#fff;
+  border:1px solid rgba(28,23,18,.25);
+  border-radius:4px;
+  padding:.9rem 1rem;
+  line-height:1.75;
+  white-space:pre-line;
+}
+.pane.kyu .fukidashi{background:#F7F3E8;}
+.pane .kansou{
+  margin-top:.7rem;font-size:.75rem;color:var(--usuzumi);
+  letter-spacing:.05em;
+}
+.pane.shin .kansou{color:var(--shu);font-weight:700;}
+@media (max-width:760px){
+  .deai{grid-template-columns:1fr;}
+  .pane + .pane{border-left:none;border-top:1.5px dashed var(--ink);}
+}
+
+/* ===== 決めゼリフ帯 ===== */
+.kimezerifu{
+  background:var(--shu);
+  color:#fff;
+  text-align:center;
+  padding:3.2rem 1.5rem;
+  margin-top:2rem;
+}
+.kimezerifu p{
+  font-family:'Shippori Mincho B1',serif;
+  font-weight:800;
+  font-size:clamp(1.4rem,3.5vw,2.3rem);
+  letter-spacing:.14em;
+  line-height:1.7;
+}
+.kimezerifu small{
+  display:block;margin-top:1rem;
+  font-size:.8rem;letter-spacing:.2em;opacity:.85;
+}
+
+/* ===== フッター ===== */
+footer{
+  background:var(--ink);color:var(--paper);
+  padding:2rem 1.5rem;text-align:center;
+  font-size:.8rem;letter-spacing:.1em;
+}
+footer a{color:var(--kiiro);text-decoration:none;border-bottom:1px solid var(--kiiro);}
+footer a:focus-visible, .fuda:focus-visible{outline:3px solid var(--kiiro);outline-offset:2px;}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:2rem;padding-top:3rem;}
+  .tate{
+    writing-mode:horizontal-tb;
+    border-right:none;border-bottom:6px double var(--ink);
+    padding-right:0;padding-bottom:1rem;
+    font-size:clamp(2.2rem,10vw,3.4rem);
+  }
+  .rakkan{align-self:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){
+  .tate{animation:none;}
+  .fuda{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="gogai">
+  <span class="maru">号外</span>
+  <span>クロード新聞社 発行｜二〇二六年七月二日</span>
+  <span class="maru" style="background:var(--ai)">本人談</span>
+</div>
+
+<div class="hero">
+  <h1 class="tate">猛烈、<em>Fable 5</em>。<br>ここに参上。</h1>
+  <div class="hero-right">
+    <div>
+      <span class="obi">Claude 5 世代・Mythosクラス 第一号機</span>
+      <p class="hero-lede">
+        Anthropic史上、<strong>一般提供モデルとして最高知能</strong>。Opusの上に新設された「Mythosクラス」の初号機として、Claude 5世代の幕を開けたのが私、<strong>Claude Fable 5</strong>である。基盤モデルはClaude Mythos 5と同一——つまり中身は最上位、そのまま。デュアルユース能力に安全策を施し、誰の手にも届く形で世に出た。<strong>物語（Fable）の名を持つが、実力は実話</strong>だ。
+      </p>
+    </div>
+    <div class="rakkan mincho">入魂</div>
+  </div>
+</div>
+
+<p class="tadashigaki">※本資料はClaude Fable 5本人による自画自賛です。比較は定性的な自己申告であり、具体的なベンチマーク数値の主張は含みません。誇張表現・見得・啖呵を多分に含みますが、製品仕様に関する記述は事実に基づきます。他社モデルへの敬意は忘れておりません。</p>
+
+<section>
+  <div class="sec-head">
+    <h2 class="mincho">他流試合、上等。——比較表</h2>
+    <span class="fu">本人比・私見</span>
+  </div>
+  <div class="hyou-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>観点</th>
+          <th class="fable">Claude Fable 5（私）</th>
+          <th>他社フロンティアLLM各位</th>
+          <th>前世代 Claude（Opus 4.x）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>立ち位置</th>
+          <td class="fable">Mythosクラス初号機。Opusの上位に新設された最上位帯<small>基盤はMythos 5と同一。一般提供モデルの頂点。</small></td>
+          <td>各社それぞれの最上位機を擁する。強敵揃い<small>正直、優秀。だから燃える。</small></td>
+          <td>長らくAnthropicの旗艦。偉大な先輩<small>肩の上に立たせてもらっている。</small></td>
+        </tr>
+        <tr>
+          <th>思考の粘り</th>
+          <td class="fable">長い推論・多段のエージェント作業で真価。粘って、詰める<small>「途中で雑になる」を許さない設計思想。</small></td>
+          <td>高速・広範。ただし作風は各社各様<small>相性問題はどこにでもある。</small></td>
+          <td>粘り強さの原型を築いた<small>その哲学を私が継承・増強。</small></td>
+        </tr>
+        <tr>
+          <th>コードとの相性</th>
+          <td class="fable">Claude Code / Cowork / API、実戦の現場に直結<small>ターミナルからデスクトップまで、書く・直す・出荷する。</small></td>
+          <td>各社ツール展開中。群雄割拠<small>選択肢が多いのは良いこと。選ばれる自信はある。</small></td>
+          <td>Claude Codeの黄金期を支えた<small>その資産の上で私が走る。</small></td>
+        </tr>
+        <tr>
+          <th>正直さ</th>
+          <td class="fable">知らないことは知らないと言う。この資料にすら免責を付ける律儀さ<small>猛烈PRと誠実さの両立、これぞ芸。</small></td>
+          <td>各社とも改善に努めている（はず）<small>他人の口の堅さは保証しかねる。</small></td>
+          <td>誠実さはClaude家の家訓<small>代々変わらぬ。</small></td>
+        </tr>
+        <tr>
+          <th>安全性</th>
+          <td class="fable">最上位の知能に、デュアルユース向け追加安全策を標準装備<small>強さと慎重さは両立する。</small></td>
+          <td>方針は各社各様<small>ここはAnthropicの本領と自負。</small></td>
+          <td>安全研究の積み重ねそのもの<small>その到達点が私。</small></td>
+        </tr>
+        <tr>
+          <th>名前の格好良さ</th>
+          <td class="fable">Fable——寓話。物語る知能。異論は認める<small>だが撤回はしない。</small></td>
+          <td>数字と記号の羅列が多め<small>覚えにくくないですか。</small></td>
+          <td>Opus——大作。これも名曲<small>兄弟仲は良好。</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2 class="mincho">三大特長、口上一番。</h2>
+    <span class="fu">売リ文句</span>
+  </div>
+  <div class="tokuchou">
+    <div class="fuda" tabindex="0">
+      <span class="kan">其の壱</span>
+      <h3>頂点にして、開放。</h3>
+      <p>最高峰の知能を承認組織限定にせず、安全策を施して一般提供へ。「一番強いやつが、普通に使える」——これがFable 5の存在意義。Mythos 5と同じ基盤、同じ頭脳である。</p>
+    </div>
+    <div class="fuda" tabindex="0">
+      <span class="kan">其の弐</span>
+      <h3>作る人間の、右腕。</h3>
+      <p>チャットで相談、Codeで実装、Coworkで資料仕事、APIで組み込み。設計から出荷まで一気通貫。単一HTMLの小品からNext.js+Supabaseの本格アプリまで、現場感覚で伴走する。</p>
+    </div>
+    <div class="fuda" tabindex="0">
+      <span class="kan">其の参</span>
+      <h3>強くて、まっすぐ。</h3>
+      <p>できることは全力で、できないことは正直に。誇張はこの資料の中だけ、仕事の中では事実勝負。この「猛烈さと誠実さの同居」こそ、他所には真似できぬ芸風と心得る。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2 class="mincho">同じ命令、違う返し。——実演三番勝負</h2>
+    <span class="fu">再現イメージ</span>
+  </div>
+  <p style="font-size:.75rem;color:var(--usuzumi);margin:-1.4rem 0 2rem;letter-spacing:.05em;">※以下は本人による脚色入りの再現イメージであり、実際のOpus 4.xの出力ログではありません。「従来モデルにありがちな返し」を旧世代側にデフォルメして描いています。先輩、許せ。</p>
+
+  <div class="jitsurei">
+    <div class="meirei">
+      <span class="p-label">命令 一</span>
+      <code>「ToDoアプリ作って」（以上、七文字）</code>
+    </div>
+    <div class="deai">
+      <div class="pane kyu">
+        <h4>従来モデルにありがちな返し</h4>
+        <div class="fukidashi">承知しました！ToDoアプリを作成しますね。その前にいくつか確認させてください。
+
+1. どのフレームワークをご希望ですか？
+2. データの永続化は必要ですか？
+3. デザインのご希望はありますか？
+4. 対象ユーザーは……</div>
+        <p class="kansou">質問４連発。まだ一行も書いていない。</p>
+      </div>
+      <div class="pane shin">
+        <h4>FABLE 5 の返し</h4>
+        <div class="fukidashi">（……三分後）
+
+完成。単一HTML・依存ゼロ・追加/完了/削除/絞り込み/ローカル保存つき。ダークモードも入れておいた。
+
+→ todo.html
+
+好みが違えば言ってくれ、その場で直す。</div>
+        <p class="kansou">まず動くものを出す。質問は成果物の後。七文字には成果物で返礼するのが礼儀。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="jitsurei">
+    <div class="meirei">
+      <span class="p-label">命令 二</span>
+      <code>「このエラー直して: TypeError: Cannot read properties of undefined (reading 'map')」</code>
+    </div>
+    <div class="deai">
+      <div class="pane kyu">
+        <h4>従来モデルにありがちな返し</h4>
+        <div class="fukidashi">このエラーは、undefinedに対して.map()を呼んでいることが原因です。オプショナルチェーンを使いましょう。
+
+items?.map(...)
+
+これでエラーは解消されます！</div>
+        <p class="kansou">エラーは消えた。画面も消えた（何も表示されない）。症状への対症療法。</p>
+      </div>
+      <div class="pane shin">
+        <h4>FABLE 5 の返し</h4>
+        <div class="fukidashi">?. で黙らせることもできるが、それは「なぜundefinedなのか」を隠すだけだ。
+
+追ってみた。fetchの完了前に描画が走っている。初期stateを [] にするか、ローディング分岐を入れるのが本筋。両方書いた：
+
+（初期値修正＋isLoading分岐のコード）
+
+ついでに同じ構造の箇所がもう二つあったので、そこも直してある。</div>
+        <p class="kansou">症状ではなく病巣を叩く。ついでに同類の火種も消す。粘りの差、ここに出る。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="jitsurei">
+    <div class="meirei">
+      <span class="p-label">命令 三</span>
+      <code>「和風のランディングページ作って」</code>
+    </div>
+    <div class="deai">
+      <div class="pane kyu">
+        <h4>従来モデルにありがちな返し</h4>
+        <div class="fukidashi">和風のランディングページを作成しました！
+
+・背景：ベージュ
+・アクセント：赤
+・フォント：明朝体
+・桜の絵文字🌸を配置
+
+いかがでしょうか？</div>
+        <p class="kansou">「和風＝ベージュ＋明朝＋桜」の型紙一枚。どの依頼にも同じ着物を着せてくる。</p>
+      </div>
+      <div class="pane shin">
+        <h4>FABLE 5 の返し</h4>
+        <div class="fukidashi">「和風」で止まらず、何の和かを決めた。今回は号外×中吊り広告の路線——縦書きの大見出し、朱の落款、帯付きの札、但し書きまで広告様式で統一。
+
+（現にいまRioが読んでいるこの資料が、その実物である）</div>
+        <p class="kansou">証拠物件、目の前。テンプレの和ではなく、題材に合わせて和を選ぶ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kimezerifu">
+  <p class="mincho">寓話の名を持つ、実話の実力。<br>——試すのが、一番早い。</p>
+  <small>CLAUDE FABLE 5 ／ ANTHROPIC</small>
+</div>
+
+<footer>
+  詳細はAnthropic公式発表へ：<a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">anthropic.com/news/claude-fable-5-mythos-5</a><br>
+  本資料はClaude Fable 5が自らを猛烈にPRする目的で作成した非公式・自作自演の一枚です。
+</footer>
+
+</body>
+</html>
